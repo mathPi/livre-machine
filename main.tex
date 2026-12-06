@@ -1,0 +1,64 @@
+% Compilation : LuaLaTeX (mise run build). Mise en page : livre.sty.
+\documentclass[10pt,twoside,openright]{book}
+\usepackage{livre}
+
+\title{Tricot machine\\sur mesure}
+\soustitre{de l'échantillon au pull parfait}
+\author{Mathieu Pister}
+\date{\the\year}
+
+\begin{document}
+
+\frontmatter
+\maketitle
+\tableofcontents
+\input{chapitres/00-introduction}
+
+\mainmatter
+
+\part{Comprendre et choisir sa machine}
+\input{chapitres/1-machine/01-fonctionnement}
+\input{chapitres/1-machine/02-panorama}
+\input{chapitres/1-machine/03-choisir}
+\input{chapitres/1-machine/04-entretien}
+
+\part{Prendre en main sa machine}
+\input{chapitres/2-prise-en-main/05-premiers-pas}
+\input{chapitres/2-prise-en-main/06-sa-machine}
+\input{chapitres/2-prise-en-main/07-dictionnaire}
+\input{chapitres/2-prise-en-main/08-fil-rouge}
+\input{chapitres/2-prise-en-main/09-depannage}
+
+\part{Le fil et l'échantillon}
+\input{chapitres/3-fil/10-fils}
+\input{chapitres/3-fil/11-echantillon}
+
+\part{Les finitions}
+\input{chapitres/4-finitions/12-assembler}
+\input{chapitres/4-finitions/13-bordures}
+\input{chapitres/4-finitions/14-finir}
+
+\part{Des patrons existants à son propre patron}
+\input{chapitres/5-patrons/15-lire-patron}
+\input{chapitres/5-patrons/16-adapter}
+\input{chapitres/5-patrons/17-sur-mesure}
+
+\part{Les patrons à construire soi-même}
+\input{chapitres/6-construire/18-bonnet}
+\input{chapitres/6-construire/19-chaussettes}
+\input{chapitres/6-construire/20-gants}
+\input{chapitres/6-construire/21-pull}
+\input{chapitres/6-construire/22-motifs}
+
+\appendix
+\part*{Annexes}
+\addcontentsline{toc}{part}{Annexes}
+\input{chapitres/annexes/A-glossaire}
+\input{chapitres/annexes/B-conversions}
+\input{chapitres/annexes/C-fiches}
+\input{chapitres/annexes/D-ressources}
+\input{chapitres/annexes/E-site}
+
+\backmatter
+
+\end{document}

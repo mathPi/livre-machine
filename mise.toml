@@ -1,0 +1,31 @@
+[tools]
+# Distribution TeX gérée par mise (TinyTeX, avec tlmgr pour les paquets).
+tinytex = "2026.10"
+
+[tasks.setup]
+description = "Installe la distribution TeX et les paquets LaTeX requis"
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+mise install
+# Paquets TeX Live (noms tlmgr) requis par main.tex.
+# Ajouter ici tout nouveau paquet utilisé par le livre.
+paquets=(
+  caption enumitem fancyhdr fontspec geometry graphics hyperref latexmk
+  microtype polyglossia sourcesans sourceserif titlesec xcolor
+)
+tlmgr update --self
+tlmgr install "${paquets[@]}"
+'''
+
+[tasks.build]
+description = "Compile le livre dans build/main.pdf"
+run = "latexmk main.tex"
+
+[tasks.watch]
+description = "Recompile le livre à chaque modification"
+run = "latexmk -pvc main.tex"
+
+[tasks.clean]
+description = "Supprime les fichiers de compilation"
+run = "rm -rf build"

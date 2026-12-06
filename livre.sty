@@ -1,0 +1,158 @@
+% Mise en page du livre. Compilation : LuaLaTeX.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{livre}
+
+% --- Format ---------------------------------------------------------------
+% 17 × 24 cm, le format courant des livres pratiques. Grande marge
+% extérieure, petite marge de fond.
+\RequirePackage[
+  paperwidth=170mm, paperheight=240mm,
+  inner=18mm, outer=24mm, top=20mm, bottom=26mm,
+  headsep=8mm, footskip=12mm,
+]{geometry}
+
+% --- Langue et polices ----------------------------------------------------
+\RequirePackage{fontspec}
+\RequirePackage{polyglossia}
+\setdefaultlanguage{french}
+\defaultfontfeatures{Ligatures=TeX}
+
+\setmainfont{SourceSerif4}[
+  Extension=.otf,
+  UprightFont=*-Regular, ItalicFont=*-RegularIt,
+  BoldFont=*-Semibold, BoldItalicFont=*-SemiboldIt,
+  Numbers=OldStyle,
+]
+\setsansfont{SourceSans3}[
+  Extension=.otf,
+  UprightFont=*-Regular, ItalicFont=*-RegularIt,
+  BoldFont=*-Semibold, BoldItalicFont=*-SemiboldIt,
+]
+% Graisse légère, pour les grands numéros.
+\newfontfamily\legere{SourceSerif4}[Extension=.otf, UprightFont=*-Light,
+  Numbers=Lining]
+% Espacement des lettres, réservé aux capitales.
+\newcommand\espace{\addfontfeature{LetterSpace=8}}
+
+\linespread{1.06}
+\RequirePackage{microtype}
+
+% --- Couleur --------------------------------------------------------------
+% Une seule couleur d'accent, un rouge garance.
+\RequirePackage{xcolor}
+\definecolor{accent}{HTML}{9A3B2C}
+\definecolor{gris}{gray}{0.40}
+
+% --- Titres ---------------------------------------------------------------
+\RequirePackage{titlesec}
+\setcounter{secnumdepth}{1}
+
+\titleformat{\part}[display]
+  {\vspace*{0.22\textheight}\raggedright\normalfont}
+  {\sffamily\small\espace\color{accent}PARTIE~\thepart}
+  {12pt}
+  {\fontsize{26}{31}\selectfont}
+\titleformat{name=\part,numberless}[display]
+  {\vspace*{0.22\textheight}\raggedright\normalfont}
+  {}
+  {0pt}
+  {\fontsize{26}{31}\selectfont}
+
+\titleformat{\chapter}[display]
+  {\raggedright\normalfont}
+  {\legere\color{accent}\fontsize{56}{56}\selectfont\thechapter}
+  {14pt}
+  {\fontsize{22}{27}\selectfont\bfseries}
+\titleformat{name=\chapter,numberless}[display]
+  {\raggedright\normalfont}
+  {}
+  {0pt}
+  {\fontsize{22}{27}\selectfont\bfseries}
+\titlespacing*{\chapter}{0pt}{10mm}{14mm}
+
+\titleformat{\section}
+  {\raggedright\sffamily\large\bfseries}
+  {\color{accent}\thesection}
+  {0.7em}
+  {}
+\titlespacing*{\section}{0pt}{2.2em plus .5em minus .2em}{0.8em}
+
+\titleformat{\subsection}
+  {\raggedright\sffamily\bfseries}
+  {}
+  {0pt}
+  {}
+\titlespacing*{\subsection}{0pt}{1.6em plus .4em minus .2em}{0.4em}
+
+% --- Table des matières ---------------------------------------------------
+\RequirePackage{titletoc}
+\setcounter{tocdepth}{1}
+\titlecontents{part}[0pt]
+  {\addvspace{1.8em}\sffamily\small\espace\color{accent}}
+  {PARTIE~\thecontentslabel\enspace·\enspace}
+  {}
+  {}
+  [\addvspace{0.4em}]
+\titlecontents{chapter}[1.8em]
+  {\addvspace{0.7em}\normalfont\bfseries}
+  {\contentslabel{1.8em}}
+  {\hspace*{-1.8em}}
+  {\hfill\mdseries\contentspage}
+\titlecontents{section}[1.8em]
+  {\small\color{gris}}
+  {}
+  {}
+  {\hfill\contentspage}
+
+% --- En-têtes et pieds de page ---------------------------------------------
+\RequirePackage{fancyhdr}
+\newcommand\entete[1]{{\sffamily\footnotesize\color{gris}#1}}
+\newcommand\folio{{\sffamily\footnotesize\thepage}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[LE,RO]{\folio}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+\fancypagestyle{courant}{%
+  \fancyhf{}%
+  \fancyhead[LE]{\folio\hspace{1.2em}\entete{\leftmark}}%
+  \fancyhead[RO]{\entete{\rightmark}\hspace{1.2em}\folio}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{#1}}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+\pagestyle{courant}
+
+% Les pages laissées blanches avant un chapitre restent vraiment blanches.
+\renewcommand{\cleardoublepage}{%
+  \clearpage
+  \if@twoside\ifodd\value{page}\else
+    \hbox{}\thispagestyle{empty}\newpage
+  \fi\fi}
+
+% --- Divers ---------------------------------------------------------------
+\RequirePackage{graphicx}
+\graphicspath{{images/}}
+\RequirePackage{caption}
+\captionsetup{font={small,sf}, labelfont={bf,color=accent}, labelsep=period,
+  justification=raggedright, singlelinecheck=false}
+\RequirePackage{enumitem}
+\setlist{itemsep=0.2em, topsep=0.5em}
+\setlist[itemize]{label=\textcolor{accent}{–}}
+
+\RequirePackage[hidelinks]{hyperref}
+
+% --- Page de titre ----------------------------------------------------------
+\newcommand\soustitre[1]{\def\@soustitre{#1}}
+\def\@soustitre{}
+\renewcommand{\maketitle}{%
+  \begin{titlepage}
+    \raggedright
+    \vspace*{0.18\textheight}
+    {\fontsize{32}{37}\selectfont\bfseries\@title\par}
+    \vspace{5mm}
+    {\Large\itshape\color{accent}\@soustitre\par}
+    \vfill
+    {\sffamily\@author\par}
+  \end{titlepage}
+  \cleardoublepage}
