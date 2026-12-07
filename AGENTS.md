@@ -17,6 +17,9 @@ suivies sur Trello : https://trello.com/b/MCVs74Q8/livre-tricot-machine
   `chapitres/annexes/` pour les annexes. Les sections encore vides portent
   le commentaire `% À rédiger.`
 - `images/` : images du livre, appelées sans chemin (`\includegraphics{nom}`).
+  Les SVG y sont gardés comme sources ; le livre utilise leur export PNG de
+  même nom (compatible Overleaf). Toute image empruntée a sa ligne
+  `\credit{…}{…}` dans `chapitres/credits-images.tex`.
 
 ## Compilation
 

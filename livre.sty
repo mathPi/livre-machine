@@ -145,14 +145,32 @@
 % --- Page de titre ----------------------------------------------------------
 \newcommand\soustitre[1]{\def\@soustitre{#1}}
 \def\@soustitre{}
+% Image de la page de titre (nom de fichier, comme pour \includegraphics).
+\newcommand\illustration[1]{\def\@illustration{#1}}
+\def\@illustration{}
 \renewcommand{\maketitle}{%
   \begin{titlepage}
     \raggedright
-    \vspace*{0.18\textheight}
+    \vspace*{0.06\textheight}
     {\fontsize{32}{37}\selectfont\bfseries\@title\par}
     \vspace{5mm}
     {\Large\itshape\color{accent}\@soustitre\par}
     \vfill
-    {\sffamily\@author\par}
+    % Auteur en bas à gauche, illustration en bas à droite (bases alignées),
+    % débordant un peu dans la marge extérieure. Hauteur nulle : l'image
+    % remonte dans l'espace libre sans pousser le texte.
+    {\sffamily\@author}\hfill
+    \ifx\@illustration\@empty\else
+      \raisebox{-18mm}[0pt][0pt]{%
+        \includegraphics[height=0.76\textheight]{\@illustration}}%
+      \hspace*{-16mm}%
+    \fi
+    \par
   \end{titlepage}
   \cleardoublepage}
+
+% --- Crédits des illustrations ----------------------------------------------
+% \credit{où se trouve l'image}{source}
+\newcommand\credit[2]{%
+  \par\noindent{\sffamily\small\bfseries#1}\par
+  \noindent#2\par\medskip}
