@@ -148,6 +148,9 @@
 % Image de la page de titre (nom de fichier, comme pour \includegraphics).
 \newcommand\illustration[1]{\def\@illustration{#1}}
 \def\@illustration{}
+% Mention sous le sous-titre (ex. « Proposition de projet éditorial »).
+\newcommand\mention[1]{\def\@mention{#1}}
+\def\@mention{}
 \renewcommand{\maketitle}{%
   \begin{titlepage}
     \raggedright
@@ -155,6 +158,10 @@
     {\fontsize{32}{37}\selectfont\bfseries\@title\par}
     \vspace{5mm}
     {\Large\itshape\color{accent}\@soustitre\par}
+    \ifx\@mention\@empty\else
+      \vspace{8mm}
+      {\sffamily\small\espace\color{gris}\MakeUppercase{\@mention}\par}
+    \fi
     \vfill
     % Auteur en bas à gauche, illustration en bas à droite (bases alignées),
     % débordant un peu dans la marge extérieure. Hauteur nulle : l'image

@@ -19,8 +19,8 @@ tlmgr install "${paquets[@]}"
 '''
 
 [tasks.build]
-description = "Compile le livre dans build/main.pdf"
-run = "latexmk main.tex"
+description = "Compile le livre et la proposition dans build/"
+run = "latexmk main.tex proposition.tex"
 
 [tasks.watch]
 description = "Recompile le livre à chaque modification"
